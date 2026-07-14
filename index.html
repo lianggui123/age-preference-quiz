@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>你适合年上还是年下？ | 恋爱年龄偏好测试</title>
+<meta name="description" content="测一测你在恋爱中更适合年上还是年下？15道精选题目，揭示你的心动密码！">
+<meta name="og:title" content="你适合年上还是年下？">
+<meta name="og:description" content="测一测你的恋爱年龄偏好！">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#8b5cf6;--primary-light:#a78bfa;--primary-dark:#7c3aed;
+  --accent:#ec4899;--accent-light:#f472b6;--accent-dark:#db2777;
+  --bg:#0f0a1e;--bg2:#1a1030;--card:rgba(255,255,255,0.06);
+  --card-border:rgba(255,255,255,0.08);--text:#ede5ff;--text2:#c4b5e0;
+  --text3:#8b7fb0;--success:#10b981;--bar-bg:rgba(255,255,255,0.08);
+  --shadow:0 8px 32px rgba(139,92,246,0.15);
+  --radius:16px;--radius-sm:12px;
+}
+.light{
+  --bg:#f5f0ff;--bg2:#ede5ff;--card:rgba(255,255,255,0.85);
+  --card-border:rgba(139,92,246,0.12);--text:#1e1b3a;--text2:#4c4570;
+  --text3:#8b7fb0;--bar-bg:rgba(139,92,246,0.08);
+  --shadow:0 8px 32px rgba(139,92,246,0.1);
+}
+html{font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;overflow:hidden}
+
+/* Floating Orbs Background */
+.orbs{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;animation:orbFloat 20s infinite ease-in-out}
+.orb:nth-child(1){width:300px;height:300px;background:#8b5cf6;top:-100px;left:-80px;animation-delay:0s}
+.orb:nth-child(2){width:250px;height:250px;background:#ec4899;bottom:-80px;right:-60px;animation-delay:-7s}
+.orb:nth-child(3){width:200px;height:200px;background:#6366f1;top:40%;left:60%;animation-delay:-14s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-40px) scale(1.1)}50%{transform:translate(-20px,20px) scale(.95)}75%{transform:translate(40px,30px) scale(1.05)}}
+
+/* Views */
+.view{display:none;position:relative;z-index:1;min-height:100vh;padding:24px 20px}
+.view.active{display:flex;flex-direction:column;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ===== LANDING ===== */
+.landing-content{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:40px}
+.landing-icon{font-size:72px;margin-bottom:20px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.landing-title{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--primary-light),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.4;margin-bottom:12px}
+.landing-subtitle{font-size:15px;color:var(--text2);line-height:1.7;max-width:320px;margin-bottom:36px}
+.landing-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px}
+.tag{padding:6px 14px;border-radius:20px;font-size:12px;background:var(--card);border:1px solid var(--card-border);color:var(--text2);backdrop-filter:blur(8px)}
+.btn-start{
+  width:100%;max-width:320px;padding:16px 32px;border:none;border-radius:var(--radius);
+  font-size:17px;font-weight:700;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  box-shadow:0 4px 20px rgba(139,92,246,.35);transition:all .3s;position:relative;overflow:hidden
+}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(139,92,246,.45)}
+.btn-start:active{transform:translateY(0) scale(.98)}
+.btn-start::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+.btn-start:hover::after{left:100%}
+.landing-meta{margin-top:16px;font-size:12px;color:var(--text3)}
+
+/* Theme Toggle */
+.theme-toggle{
+  position:fixed;top:16px;right:16px;z-index:100;width:40px;height:40px;
+  border-radius:50%;border:1px solid var(--card-border);background:var(--card);
+  backdrop-filter:blur(12px);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:18px;transition:all .3s;color:var(--text2)
+}
+.theme-toggle:hover{transform:scale(1.1)}
+
+/* ===== QUIZ ===== */
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.quiz-progress-text{font-size:13px;color:var(--text3);font-weight:500}
+.btn-back{width:36px;height:36px;border-radius:50%;border:1px solid var(--card-border);background:var(--card);backdrop-filter:blur(8px);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2);transition:all .2s}
+.btn-back:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-back:disabled{opacity:.3;cursor:not-allowed}
+.btn-back:disabled:hover{background:var(--card);color:var(--text2);border-color:var(--card-border)}
+.progress-bar-wrap{width:100%;height:6px;border-radius:3px;background:var(--bar-bg);margin-bottom:28px;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .5s cubic-bezier(.4,0,.2,1);width:0%}
+
+.question-area{flex:1;display:flex;flex-direction:column}
+.question-number{font-size:13px;color:var(--primary-light);font-weight:600;margin-bottom:8px;letter-spacing:1px}
+.question-text{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:28px;min-height:60px}
+.options{display:flex;flex-direction:column;gap:12px;flex:1}
+.option{
+  padding:16px 18px;border-radius:var(--radius-sm);border:1.5px solid var(--card-border);
+  background:var(--card);backdrop-filter:blur(8px);cursor:pointer;
+  font-size:15px;line-height:1.5;color:var(--text);transition:all .3s;
+  display:flex;align-items:center;gap:12px;position:relative;overflow:hidden
+}
+.option::before{content:'';position:absolute;top:0;left:0;width:0;height:100%;background:linear-gradient(90deg,rgba(139,92,246,.12),transparent);transition:width .3s}
+.option:hover{border-color:var(--primary-light);transform:translateX(4px)}
+.option:hover::before{width:100%}
+.option:active{transform:translateX(4px) scale(.98)}
+.option.selected{border-color:var(--primary);background:rgba(139,92,246,.15)}
+.option.selected::before{width:100%;background:linear-gradient(90deg,rgba(139,92,246,.2),transparent)}
+.option-letter{
+  width:28px;height:28px;border-radius:50%;border:1.5px solid var(--card-border);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;
+  color:var(--text3);flex-shrink:0;transition:all .3s
+}
+.option.selected .option-letter{border-color:var(--primary);background:var(--primary);color:#fff}
+.option-text{position:relative;z-index:1}
+
+/* Question transition */
+.question-slide-in{animation:slideIn .35s ease}
+.question-slide-out{animation:slideOut .25s ease forwards}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-40px)}}
+
+/* ===== LOADING ===== */
+.loading-content{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.loading-icon{font-size:64px;margin-bottom:32px;animation:spin 3s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.loading-text{font-size:18px;font-weight:600;color:var(--text);margin-bottom:8px;min-height:28px;transition:opacity .3s}
+.loading-sub{font-size:13px;color:var(--text3)}
+.loading-dots{display:flex;gap:6px;margin-top:24px}
+.loading-dots span{width:8px;height:8px;border-radius:50%;background:var(--primary);animation:dotPulse 1.4s infinite}
+.loading-dots span:nth-child(2){animation-delay:.2s}
+.loading-dots span:nth-child(3){animation-delay:.4s}
+@keyframes dotPulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+/* ===== RESULT ===== */
+.result-content{padding-bottom:40px}
+.result-header{text-align:center;margin-bottom:28px}
+.result-icon{font-size:80px;margin-bottom:16px;animation:bounce 2s infinite}
+.result-type{font-size:14px;color:var(--primary-light);font-weight:600;letter-spacing:2px;margin-bottom:8px;text-transform:uppercase}
+.result-title{font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--primary-light),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.4;margin-bottom:8px}
+.result-subtitle{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* Dimension Bars */
+.result-section{margin-top:24px}
+.section-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:'';width:3px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--primary),var(--accent))}
+.dim-bars{display:flex;flex-direction:column;gap:14px}
+.dim-item{display:flex;flex-direction:column;gap:6px}
+.dim-label{display:flex;justify-content:space-between;font-size:13px}
+.dim-name{color:var(--text2);font-weight:500}
+.dim-value{color:var(--primary-light);font-weight:600}
+.dim-bar{height:8px;border-radius:4px;background:var(--bar-bg);overflow:hidden}
+.dim-bar-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0%}
+.dim-bar-fill.older{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
+.dim-bar-fill.younger{background:linear-gradient(90deg,#ec4899,#f472b6)}
+.dim-bar-fill.same{background:linear-gradient(90deg,#10b981,#34d399)}
+.dim-bar-fill.free{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+
+/* Result Card */
+.result-card{
+  margin-top:24px;padding:20px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--card-border);
+  backdrop-filter:blur(12px)
+}
+.result-card p{font-size:14px;line-height:1.8;color:var(--text2)}
+.result-card p strong{color:var(--text);font-weight:600}
+.result-card .card-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+
+/* Blind Spots */
+.blindspot-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.blindspot-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.6;color:var(--text2)}
+.blindspot-icon{font-size:16px;flex-shrink:0;margin-top:2px}
+
+/* Tips */
+.tips-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.tip-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.7;color:var(--text2)}
+.tip-num{
+  width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px
+}
+
+/* Quote */
+.result-quote{
+  margin-top:28px;padding:20px 24px;border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(236,72,153,.1));
+  border:1px solid rgba(139,92,246,.15);text-align:center
+}
+.result-quote .quote-text{font-size:15px;font-weight:500;line-height:1.7;color:var(--text);font-style:italic}
+.result-quote .quote-from{font-size:12px;color:var(--text3);margin-top:8px}
+
+/* Action Buttons */
+.result-actions{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.btn-share{
+  width:100%;padding:14px;border:none;border-radius:var(--radius-sm);
+  font-size:15px;font-weight:600;cursor:pointer;
+  background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;
+  box-shadow:0 4px 16px rgba(139,92,246,.3);transition:all .3s
+}
+.btn-share:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(139,92,246,.4)}
+.btn-share:active{transform:translateY(0) scale(.98)}
+.btn-retake{
+  width:100%;padding:14px;border:1.5px solid var(--card-border);border-radius:var(--radius-sm);
+  font-size:15px;font-weight:500;cursor:pointer;background:var(--card);color:var(--text2);
+  backdrop-filter:blur(8px);transition:all .3s
+}
+.btn-retake:hover{border-color:var(--primary-light);color:var(--text)}
+
+/* Disclaimer */
+.disclaimer{text-align:center;margin-top:20px;font-size:11px;color:var(--text3);line-height:1.6}
+
+/* Toast */
+.toast{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);
+  background:rgba(0,0,0,.85);color:#fff;padding:12px 24px;border-radius:var(--radius-sm);
+  font-size:14px;font-weight:500;z-index:200;opacity:0;transition:all .3s;pointer-events:none;
+  backdrop-filter:blur(8px)
+}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* Sparkle effect on result */
+.sparkles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99}
+.sparkle{
+  position:absolute;width:4px;height:4px;border-radius:50%;
+  animation:sparkleAnim 1.5s ease-out forwards
+}
+@keyframes sparkleAnim{
+  0%{opacity:1;transform:scale(1) translateY(0)}
+  100%{opacity:0;transform:scale(0) translateY(-100px)}
+}
+
+/* Scroll styling */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:2px}
+
+/* Responsive */
+@media(max-width:380px){
+  .landing-title{font-size:24px}
+  .question-text{font-size:18px}
+  .option{padding:14px 16px;font-size:14px}
+  .result-title{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+  <div id="toast" class="toast"></div>
+  <div id="sparkles" class="sparkles"></div>
+
+  <!-- Landing -->
+  <div id="landing" class="view active">
+    <div class="landing-content">
+      <div class="landing-icon">💫</div>
+      <h1 class="landing-title">你适合年上<br>还是年下？</h1>
+      <p class="landing-subtitle">15道精选题目，解码你的恋爱年龄偏好<br>测出你真正的心动密码 ✨</p>
+      <div class="landing-tags">
+        <span class="tag">🏔️ 年上型</span>
+        <span class="tag">🌊 年下型</span>
+        <span class="tag">🌿 同龄型</span>
+        <span class="tag">🦋 自由型</span>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">开始测试 →</button>
+      <p class="landing-meta">⏱ 约2分钟 · 15道题 · 免费无广告</p>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quiz" class="view">
+    <div class="quiz-header">
+      <button class="btn-back" id="btnBack" onclick="prevQuestion()" disabled title="上一题">←</button>
+      <span class="quiz-progress-text" id="progressText">1 / 15</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+    <div class="question-area" id="questionArea"></div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading" class="view">
+    <div class="loading-content">
+      <div class="loading-icon">🔮</div>
+      <div class="loading-text" id="loadingText">正在分析你的心动模式...</div>
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+      <p class="loading-sub" id="loadingSub">请耐心等待，结果马上出来</p>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="view">
+    <div class="result-content" id="resultContent"></div>
+  </div>
+</div>
+
+<script>
+// ===== QUIZ DATA =====
+const questions = [
+  {
+    q: "恋爱中，你更希望对方怎么称呼你？",
+    options: [
+      { text: "叫我小朋友或宝贝", type: "older" },
+      { text: "叫我哥哥/姐姐", type: "younger" },
+      { text: "叫我名字就好", type: "same" },
+      { text: "什么甜叫什么~", type: "free" }
+    ]
+  },
+  {
+    q: "两个人吵架了，你更倾向怎样的和解？",
+    options: [
+      { text: "对方冷静分析问题，然后安慰我", type: "older" },
+      { text: "对方先撒娇认错，气氛缓和再说", type: "younger" },
+      { text: "双方冷静后坐下来好好谈", type: "same" },
+      { text: "吵架也是一种交流，没有固定模式", type: "free" }
+    ]
+  },
+  {
+    q: "你理想中的约会是？",
+    options: [
+      { text: "对方安排好一切，我只要美美地出现", type: "older" },
+      { text: "一起去探索没去过的地方", type: "younger" },
+      { text: "两个人商量着决定", type: "same" },
+      { text: "随缘，走到哪算哪", type: "free" }
+    ]
+  },
+  {
+    q: "当你遇到困难时，第一反应是？",
+    options: [
+      { text: "想找个人帮我出主意、做决定", type: "older" },
+      { text: "先自己搞定，搞不定再说", type: "younger" },
+      { text: "和伴侣一起想办法", type: "same" },
+      { text: "看困难的类型决定", type: "free" }
+    ]
+  },
+  {
+    q: "你更喜欢什么样的恋爱节奏？",
+    options: [
+      { text: "温水煮青蛙，慢慢升温", type: "older" },
+      { text: "雷厉风行，轰轰烈烈", type: "younger" },
+      { text: "两个人步调一致就好", type: "same" },
+      { text: "顺其自然，不设限", type: "free" }
+    ]
+  },
+  {
+    q: "你觉得恋爱中最重要的是？",
+    options: [
+      { text: "安全感和被保护的感觉", type: "older" },
+      { text: "快乐和新鲜感", type: "younger" },
+      { text: "平等和互相理解", type: "same" },
+      { text: "感觉对了什么都对了", type: "free" }
+    ]
+  },
+  {
+    q: "对方工作很忙没时间陪你，你会？",
+    options: [
+      { text: "有点不安，想确认对方还在乎我", type: "older" },
+      { text: "正好，我也需要自己的空间", type: "younger" },
+      { text: "互相理解，但要约定好相处时间", type: "same" },
+      { text: "只要对方忙完会找我，就没问题", type: "free" }
+    ]
+  },
+  {
+    q: "你希望对方在你面前是怎样的？",
+    options: [
+      { text: "成熟可靠，让我安心", type: "older" },
+      { text: "可爱真实，偶尔犯傻", type: "younger" },
+      { text: "既是恋人也是知己", type: "same" },
+      { text: "做自己就好", type: "free" }
+    ]
+  },
+  {
+    q: "对方送的哪份礼物最让你开心？",
+    options: [
+      { text: "实用高品质的，说明ta很细心", type: "older" },
+      { text: "有趣搞怪的小物件，说明ta很有趣", type: "younger" },
+      { text: "用心手作或精心挑选的", type: "same" },
+      { text: "让我意想不到的惊喜", type: "free" }
+    ]
+  },
+  {
+    q: "对方的哪句话最让你心动？",
+    options: [
+      { text: "\"别怕，有我在\"", type: "older" },
+      { text: "\"你在哪，我就在哪\"", type: "younger" },
+      { text: "\"我们一起面对\"", type: "same" },
+      { text: "\"做你自己，我喜欢的就是你\"", type: "free" }
+    ]
+  },
+  {
+    q: "你怎么看待\"三观一致\"？",
+    options: [
+      { text: "对方比我成熟，能引导我就好", type: "older" },
+      { text: "不一致才有意思，互补才有火花", type: "younger" },
+      { text: "很重要，相似的价值观减少矛盾", type: "same" },
+      { text: "三观会变的，重要的是愿意一起成长", type: "free" }
+    ]
+  },
+  {
+    q: "恋爱中你更害怕什么？",
+    options: [
+      { text: "对方不够成熟，关系不稳定", type: "older" },
+      { text: "生活变平淡，失去新鲜感", type: "younger" },
+      { text: "两人步伐不一致，渐行渐远", type: "same" },
+      { text: "失去自我和自由", type: "free" }
+    ]
+  },
+  {
+    q: "你更容易被什么人吸引？",
+    options: [
+      { text: "沉稳内敛，话不多但很靠谱", type: "older" },
+      { text: "阳光活泼，笑起来很好看", type: "younger" },
+      { text: "兴趣相投，能聊到一起", type: "same" },
+      { text: "有独特魅力，让人看不透", type: "free" }
+    ]
+  },
+  {
+    q: "你更享受恋爱中的哪个角色？",
+    options: [
+      { text: "被宠爱、被照顾的那个", type: "older" },
+      { text: "主动付出、照顾对方的那个", type: "younger" },
+      { text: "互相照顾，不分彼此", type: "same" },
+      { text: "看心情切换，有时想照顾有时想被照顾", type: "free" }
+    ]
+  },
+  {
+    q: "你更期待恋爱给你带来什么？",
+    options: [
+      { text: "一个温暖的港湾", type: "older" },
+      { text: "一段精彩的冒险", type: "younger" },
+      { text: "一个并肩前行的伙伴", type: "same" },
+      { text: "一种说不清但就是很对的感觉", type: "free" }
+    ]
+  }
+];
+
+// ===== RESULT DATA =====
+const results = {
+  older: {
+    icon: "🏔️",
+    type: "年上型",
+    title: "你是天生年上控",
+    subtitle: "稳重与安全感，是你的心动密码",
+    dimensions: { protected: 92, nurturing: 35, companion: 55, soul: 48 },
+    core: `你内心深处渴望一段<strong>被呵护、被引领</strong>的关系。你容易被成熟稳重的气质吸引——那种不需要你时时刻刻做决定、在你迷茫时能给你方向的人，最能让你安心。\n\n你并非软弱，而是你明白：<strong>在值得信任的人面前卸下铠甲，才是真正的勇敢</strong>。你需要的不是一个控制者，而是一个让你愿意交付后背的人。`,
+    pattern: `在感情中，你往往扮演\"被照顾\"的角色。你习惯依赖对方的判断和安排，这不是因为你没有主见，而是你享受<strong>被重视、被放在心上</strong>的感觉。当你遇到一个能让你完全放松的人，你会变得格外柔软。`,
+    blindspots: [
+      { icon: "💡", text: "你的独立能力比你以为的强，偶尔试试自己拿主意会有惊喜" },
+      { icon: "🎯", text: "你有时把\"成熟\"等同于\"不会犯错\"，但再成熟的人也会脆弱" },
+      { icon: "🌟", text: "你的温柔和细腻是被低估的魅力，别总是等别人来发现" }
+    ],
+    tips: [
+      "选择年上伴侣时，关注ta是否尊重你的想法，而不是替你做所有决定",
+      "表达需求不等于示弱——说出你想要什么，会让关系更健康",
+      "给对方也留一些\"不完美\"的空间，成熟的感情不意味着没有幼稚时刻",
+      "你的依赖感很珍贵，但也要培养独处时的安全感和充实感"
+    ],
+    bestMatch: "同龄偏年上型",
+    bestMatchDesc: "一个既成熟又愿意和你做朋友的人，最能让你安心",
+    avoid: "过度控制型",
+    avoidDesc: "你要的是依靠，不是被管束",
+    quote: "最好的关系，不是一个人撑起所有，而是你终于敢放下所有防备。",
+    quoteFrom: "—— 致年上控的你"
+  },
+  younger: {
+    icon: "🌊",
+    type: "年下型",
+    title: "你是天生年下控",
+    subtitle: "活力与新鲜感，是你的心动密码",
+    dimensions: { protected: 38, nurturing: 90, companion: 50, soul: 45 },
+    core: `你天生就是一个<strong>照顾者</strong>，你享受在感情中给予和付出的感觉。你容易被青春活力和真诚热烈吸引——那种眼睛里有光、对世界充满好奇的人，最能打动你。\n\n你并不\"傻\"，你只是<strong>愿意为值得的人心甘情愿地多走一步</strong>。在你的世界里，被需要比被追求更让你感到幸福。`,
+    pattern: `在感情中，你往往扮演\"照顾者\"的角色。你会不自觉地操心对方有没有吃饭、穿得暖不暖，甚至帮对方规划未来。你的爱是<strong>行动派</strong>的——不是嘴上说，而是用一件件小事堆出来的。`,
+    blindspots: [
+      { icon: "💡", text: "你习惯照顾别人，却常常忘了自己也需要被照顾" },
+      { icon: "🎯", text: "有时候你的\"好\"会被视为理所当然，记得设立边界" },
+      { icon: "🌟", text: "你吸引人的不只是你的好，还有你偶尔犯傻时的可爱" }
+    ],
+    tips: [
+      "选择年下伴侣时，确保ta懂得感恩和回馈，而不是只享受你的付出",
+      "学会偶尔示弱——让对方也有照顾你的机会，这其实是给对方的礼物",
+      "你的包容力很强，但别把\"忍让\"当成\"爱\"，有自己的底线很重要",
+      "记得给自己留\"充电\"的时间，照顾好自己才能更好地爱人"
+    ],
+    bestMatch: "年下偏自由型",
+    bestMatchDesc: "一个让你照顾但又有自己想法的人，会和你最来电",
+    avoid: "只索取不付出型",
+    avoidDesc: "你的温柔值得被珍惜，不是被消耗",
+    quote: "爱不是一个人扛下所有，而是你终于遇到一个，也愿意为你撑伞的人。",
+    quoteFrom: "—— 致年下控的你"
+  },
+  same: {
+    icon: "🌿",
+    type: "同龄型",
+    title: "你适合灵魂同频伴侣",
+    subtitle: "平等与理解，是你的心动密码",
+    dimensions: { protected: 50, nurturing: 52, companion: 93, soul: 55 },
+    core: `你追求的是<strong>势均力敌</strong>的爱情。你希望两个人步调一致——像朋友一样无话不谈，又像恋人一样彼此心动。在你看来，最好的关系不是谁引领谁，而是<strong>两个人一起成为更好的自己</strong>。\n\n你不是不需要依靠，而是你更相信<strong>并肩同行</strong>的力量。你需要的不是一个保护者或被保护者，而是一个真正懂你的人。`,
+    pattern: `在感情中，你追求的是<strong>平等对话</strong>。你希望遇到问题能一起商量，做决定能互相尊重，开心时有人分享，难过时有人理解。你的理想关系，是两个人既各自完整，又彼此依恋。`,
+    blindspots: [
+      { icon: "💡", text: "你追求\"平等\"，但有时过度追求对等反而会错过自然的亲密" },
+      { icon: "🎯", text: "你害怕\"谁付出更多\"的失衡，但爱情本来就不是天平" },
+      { icon: "🌟", text: "你很擅长倾听，但也别忘了偶尔让自己被倾听" }
+    ],
+    tips: [
+      "同龄伴侣最大的优势是共鸣，但也别忘了保留各自的独立空间",
+      "不要因为追求\"对等\"而忽略自然的情感流动——有时一个人多走一步是甜蜜，不是失衡",
+      "共同的成长经历是你们的优势，但也试着接纳彼此的不同",
+      "当意见不一致时，先理解再讨论——你们太了解彼此，反而容易忽略对方的感受"
+    ],
+    bestMatch: "同龄灵魂伴侣型",
+    bestMatchDesc: "一个和你三观契合又各有天地的人，是最适合你的",
+    avoid: "过度依赖型",
+    avoidDesc: "你需要的是并肩同行，不是互相捆绑",
+    quote: "最好的爱情，不是你变成了我，而是我们都在彼此身边，成为了更好的自己。",
+    quoteFrom: "—— 致同龄型的你"
+  },
+  free: {
+    icon: "🦋",
+    type: "自由型",
+    title: "你是年龄无感型恋人",
+    subtitle: "灵魂契合，是你的心动密码",
+    dimensions: { protected: 42, nurturing: 40, companion: 48, soul: 94 },
+    core: `年龄对你来说从来不是重点。你相信<strong>缘分和感觉</strong>——一旦心动，任何条件都不重要。你追求的是精神上的共鸣和灵魂上的契合，而非外在标签。\n\n你是一个<strong>跟着直觉走</strong>的人，不会被社会定义的\"般配\"束缚。你相信：<strong>真正对的人，不会因为年龄差几岁就不对</strong>。`,
+    pattern: `在感情中，你最在意的是<strong>灵魂的碰撞</strong>。你可以和年长的人聊人生哲学，也可以和年幼的人玩得像个孩子。对你来说，重要的是两个人在一起时那种\"就是这个感觉\"的确定感——和年龄无关，只和人有关。`,
+    blindspots: [
+      { icon: "💡", text: "你太注重\"感觉\"，有时会忽略现实中的实际差异" },
+      { icon: "🎯", text: "\"年龄不是问题\"的前提是你们真的能理解彼此的世界" },
+      { icon: "🌟", text: "你的洒脱让人羡慕，但偶尔也需要脚踏实地" }
+    ],
+    tips: [
+      "跟随直觉没错，但也给\"慢慢了解\"留些时间——灵魂契合需要时间验证",
+      "年龄差带来的生活节奏和圈子差异是客观存在的，提前沟通比事后磨合好",
+      "你的自由灵魂很迷人，但也要学会在关键时刻给对方确定感",
+      "享受当下很美好，但也别忘了偶尔和对方聊聊未来的方向"
+    ],
+    bestMatch: "灵魂共鸣型",
+    bestMatchDesc: "一个能和你聊到灵魂出窍的人，比任何年龄标签都重要",
+    avoid: "条条框框型",
+    avoidDesc: "你受不了被定义和限制，自由是你的氧气",
+    quote: "爱情没有标准答案，只有对的感觉。你不需要解释你为什么心动。",
+    quoteFrom: "—— 致自由型的你"
+  }
+};
+
+// ===== STATE =====
+let state = {
+  current: 0,
+  answers: [],
+  scores: { older: 0, younger: 0, same: 0, free: 0 },
+  theme: localStorage.getItem('age-quiz-theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
+};
+
+// ===== THEME =====
+function applyTheme() {
+  document.body.classList.toggle('light', state.theme === 'light');
+  document.querySelector('.theme-toggle').textContent = state.theme === 'dark' ? '🌙' : '☀️';
+}
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('age-quiz-theme', state.theme);
+  applyTheme();
+}
+applyTheme();
+
+// ===== NAVIGATION =====
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startQuiz() {
+  state.current = 0;
+  state.answers = [];
+  state.scores = { older: 0, younger: 0, same: 0, free: 0 };
+  showView('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[state.current];
+  const area = document.getElementById('questionArea');
+  const progress = ((state.current + 1) / questions.length) * 100;
+
+  document.getElementById('progressText').textContent = `${state.current + 1} / ${questions.length}`;
+  document.getElementById('progressBar').style.width = progress + '%';
+  document.getElementById('btnBack').disabled = state.current === 0;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const selectedIdx = state.answers[state.current];
+
+  area.innerHTML = `
+    <div class="question-slide-in">
+      <div class="question-number">Q${state.current + 1}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options">
+        ${q.options.map((opt, i) => `
+          <div class="option${selectedIdx === i ? ' selected' : ''}" onclick="selectOption(${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span class="option-text">${opt.text}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(idx) {
+  const prevAnswer = state.answers[state.current];
+
+  // If already selected this option, do nothing
+  if (prevAnswer === idx) return;
+
+  // If changing answer, remove previous score
+  if (prevAnswer !== undefined) {
+    const prevType = questions[state.current].options[prevAnswer].type;
+    state.scores[prevType]--;
+  }
+
+  state.answers[state.current] = idx;
+  const type = questions[state.current].options[idx].type;
+  state.scores[type]++;
+
+  // Haptic feedback on mobile
+  if (navigator.vibrate) navigator.vibrate(10);
+
+  // Visual feedback
+  const options = document.querySelectorAll('.option');
+  options.forEach((opt, i) => {
+    opt.classList.toggle('selected', i === idx);
+  });
+
+  // Auto-advance after brief delay
+  setTimeout(() => {
+    if (state.current < questions.length - 1) {
+      const area = document.getElementById('questionArea');
+      const slideContent = area.querySelector('.question-slide-in');
+      if (slideContent) {
+        slideContent.classList.remove('question-slide-in');
+        slideContent.classList.add('question-slide-out');
+        setTimeout(() => {
+          state.current++;
+          renderQuestion();
+        }, 250);
+      } else {
+        state.current++;
+        renderQuestion();
+      }
+    } else {
+      showLoading();
+    }
+  }, 400);
+}
+
+function prevQuestion() {
+  if (state.current > 0) {
+    // Remove current answer's score
+    const curAnswer = state.answers[state.current];
+    if (curAnswer !== undefined) {
+      const type = questions[state.current].options[curAnswer].type;
+      state.scores[type]--;
+    }
+    delete state.answers[state.current];
+    state.current--;
+    renderQuestion();
+  }
+}
+
+// ===== LOADING =====
+function showLoading() {
+  showView('loading');
+  const messages = [
+    { text: "正在分析你的心动模式...", sub: "解码恋爱偏好中" },
+    { text: "读取你的情感密码...", sub: "深度解析中" },
+    { text: "匹配你的灵魂频率...", sub: "马上就好" },
+    { text: "生成你的专属报告...", sub: "即将揭晓 ✨" }
+  ];
+  let idx = 0;
+  const loadingText = document.getElementById('loadingText');
+  const loadingSub = document.getElementById('loadingSub');
+
+  const timer = setInterval(() => {
+    idx++;
+    if (idx < messages.length) {
+      loadingText.style.opacity = '0';
+      setTimeout(() => {
+        loadingText.textContent = messages[idx].text;
+        loadingSub.textContent = messages[idx].sub;
+        loadingText.style.opacity = '1';
+      }, 200);
+    } else {
+      clearInterval(timer);
+      showResult();
+    }
+  }, 900);
+}
+
+// ===== RESULT =====
+function showResult() {
+  showView('result');
+  createSparkles();
+
+  // Determine result type
+  const maxType = Object.entries(state.scores).reduce((a, b) => b[1] > a[1] ? b : a)[0];
+  const r = results[maxType];
+
+  // Calculate dynamic dimensions from scores
+  const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+  const dims = {
+    protected: Math.round((state.scores.older / total) * 100),
+    nurturing: Math.round((state.scores.younger / total) * 100),
+    companion: Math.round((state.scores.same / total) * 100),
+    soul: Math.round((state.scores.free / total) * 100)
+  };
+  // Override with result data for consistent storytelling, blend with actual scores
+  const blendDims = {};
+  for (const k in r.dimensions) {
+    blendDims[k] = Math.round(r.dimensions[k] * 0.6 + (dims[k] || 0) * 0.4);
+  }
+
+  const dimLabels = {
+    protected: { name: "被保护欲", cls: "older" },
+    nurturing: { name: "照顾欲", cls: "younger" },
+    companion: { name: "陪伴需求", cls: "same" },
+    soul: { name: "灵魂共鸣", cls: "free" }
+  };
+
+  const content = document.getElementById('resultContent');
+  content.innerHTML = `
+    <div class="result-header">
+      <div class="result-icon">${r.icon}</div>
+      <div class="result-type">${r.type}</div>
+      <div class="result-title">${r.title}</div>
+      <div class="result-subtitle">${r.subtitle}</div>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title">你的心动维度</div>
+      <div class="dim-bars">
+        ${Object.entries(dimLabels).map(([k, v]) => `
+          <div class="dim-item">
+            <div class="dim-label">
+              <span class="dim-name">${v.name}</span>
+              <span class="dim-value">${blendDims[k]}%</span>
+            </div>
+            <div class="dim-bar"><div class="dim-bar-fill ${v.cls}" data-width="${blendDims[k]}%"></div></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="result-section">
+      <div class="result-card">
+        <div class="card-title">💡 深层解读</div>
+        ${r.core.split('\n\n').map(p => `<p>${p}</p>`).join('')}
+      </div>
+    </div>
+
+    <div class="result-section">
+      <div class="result-card">
+        <div class="card-title">🔮 你的恋爱模式</div>
+        <p>${r.pattern}</p>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <div class="result-card">
+        <div class="card-title">✨ 你可能忽略的闪光点</div>
+        <div class="blindspot-list">
+          ${r.blindspots.map(b => `
+            <div class="blindspot-item">
+              <span class="blindspot-icon">${b.icon}</span>
+              <span>${b.text}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <div class="result-card">
+        <div class="card-title">💌 恋爱小贴士</div>
+        <div class="tips-list">
+          ${r.tips.map((t, i) => `
+            <div class="tip-item">
+              <span class="tip-num">${i + 1}</span>
+              <span>${t}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <div class="result-card" style="display:flex;gap:16px;">
+        <div style="flex:1;">
+          <div class="card-title" style="color:var(--success);">💚 最佳配对</div>
+          <p style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;">${r.bestMatch}</p>
+          <p style="font-size:12px;">${r.bestMatchDesc}</p>
+        </div>
+        <div style="flex:1;">
+          <div class="card-title" style="color:var(--accent);">⚠️ 需要注意</div>
+          <p style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;">${r.avoid}</p>
+          <p style="font-size:12px;">${r.avoidDesc}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-quote">
+      <div class="quote-text">"${r.quote}"</div>
+      <div class="quote-from">${r.quoteFrom}</div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-share" onclick="shareResult('${maxType}')">📋 复制结果分享给好友</button>
+      <button class="btn-retake" onclick="startQuiz()">🔄 重新测试</button>
+    </div>
+
+    <div class="disclaimer">本测试仅供娱乐与自我探索参考<br>爱情的答案，在你自己心中 💜</div>
+  `;
+
+  // Animate dimension bars
+  setTimeout(() => {
+    document.querySelectorAll('.dim-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.width;
+    });
+  }, 300);
+}
+
+function shareResult(type) {
+  const r = results[type];
+  const text = `【${r.title}】\n${r.subtitle}\n\n${r.icon} ${r.type}\n\n来测测你适合年上还是年下？👉 ${location.href}`;
+
+  if (navigator.share) {
+    navigator.share({ title: r.title, text: text, url: location.href }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('已复制到剪贴板，快去分享吧~ ✨'));
+  } else {
+    // Fallback: create temp textarea
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('已复制到剪贴板，快去分享吧~ ✨');
+  }
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function createSparkles() {
+  const container = document.getElementById('sparkles');
+  container.innerHTML = '';
+  const colors = ['#8b5cf6', '#ec4899', '#a78bfa', '#f472b6', '#fbbf24', '#10b981'];
+  for (let i = 0; i < 30; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + '%';
+    sparkle.style.top = Math.random() * 100 + '%';
+    sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    sparkle.style.animationDelay = Math.random() * 1.5 + 's';
+    sparkle.style.animationDuration = (1 + Math.random()) + 's';
+    sparkle.style.width = sparkle.style.height = (3 + Math.random() * 4) + 'px';
+    container.appendChild(sparkle);
+  }
+  setTimeout(() => container.innerHTML = '', 3000);
+}
+</script>
+</body>
+</html>
